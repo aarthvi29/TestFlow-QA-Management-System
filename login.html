@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in - TestFlow</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <main class="login-shell">
+    <section class="login-brand-panel" aria-label="TestFlow introduction">
+      <div class="brand">
+        <div class="brand-mark">TF</div>
+        <div><strong>TestFlow</strong><span>Test Management System</span></div>
+      </div>
+      <div class="brand-content">
+        <p class="eyebrow">QUALITY WORKSPACE</p>
+        <h1>Ship with confidence,<br>one test at a time.</h1>
+        <p>Plan test coverage, execute runs, and resolve defects from one focused workspace.</p>
+      </div>
+      <div class="feature-grid" aria-hidden="true">
+        <div><b>150</b><span>Test cases</span></div>
+        <div><b>38</b><span>Tracked bugs</span></div>
+        <div><b>112</b><span>Passed tests</span></div>
+      </div>
+    </section>
+    <section class="login-form-panel">
+      <form class="login-card" id="loginForm">
+        <p class="login-eyebrow">WELCOME BACK</p>
+        <h2>Sign in to TestFlow</h2>
+        <p class="login-subtitle">Use your workspace account to continue.</p>
+        <label>
+          <span>Email address</span>
+          <input type="email" name="email" autocomplete="email" placeholder="name@company.com" required>
+        </label>
+        <label>
+          <span>Password</span>
+          <div class="password-field">
+            <input type="password" name="password" autocomplete="current-password" placeholder="Enter at least 6 characters" minlength="6" required>
+            <button type="button" id="togglePassword" aria-label="Show password">Show</button>
+          </div>
+        </label>
+        <div class="login-options">
+          <label class="remember"><input type="checkbox" name="remember"> <span>Remember me</span></label>
+        </div>
+        <p class="login-feedback" id="loginFeedback" role="alert"></p>
+        <button class="login-submit" type="submit" id="loginSubmit">Sign in</button>
+      </form>
+    </section>
+  </main>
+  <script>
+    const form = document.getElementById('loginForm');
+    const feedback = document.getElementById('loginFeedback');
+    const submit = document.getElementById('loginSubmit');
+    const password = form.elements.password;
+    document.getElementById('togglePassword').addEventListener('click', event => {
+      const isPassword = password.type === 'password';
+      password.type = isPassword ? 'text' : 'password';
+      event.currentTarget.textContent = isPassword ? 'Hide' : 'Show';
+      event.currentTarget.setAttribute('aria-label', isPassword ? 'Hide password' : 'Show password');
+    });
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+      feedback.textContent = '';
+      submit.disabled = true;
+      submit.textContent = 'Signing in...';
+      try {
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({email: form.elements.email.value, password: password.value})
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Could not sign in.');
+        sessionStorage.setItem('testflow-session', JSON.stringify(result.user));
+        if (form.elements.remember.checked) localStorage.setItem('testflow-remembers-user', result.user.email);
+        window.location.href = '/';
+      } catch (error) {
+        feedback.textContent = error.message;
+      } finally {
+        submit.disabled = false;
+        submit.textContent = 'Sign in';
+      }
+    });
+  </script>
+</body>
+</html>

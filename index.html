@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TestFlow — Test Management System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<script>
+  if (!sessionStorage.getItem('testflow-session')) {
+    window.location.replace('/login.html');
+  }
+</script>
+
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a class="brand" id="dashboardBrand" href="/" aria-label="Go to dashboard">
+      <div class="brand-mark">TF</div>
+      <div class="brand-text">
+        <div class="brand-name">TestFlow</div>
+        <div class="brand-sub">Test Management System</div>
+      </div>
+    </a>
+
+    <nav class="nav">
+      <button class="nav-item active" data-view="dashboard">
+        <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9zm0 7h6v-5H4v5zm10 0h6V11h-6v9zm0-16v5h6V4h-6z"/></svg>
+        <span>Dashboard</span>
+      </button>
+      <button class="nav-item" data-view="projects">
+        <svg viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6z"/></svg>
+        <span>Projects</span>
+      </button>
+      <button class="nav-item" data-view="testcases">
+        <svg viewBox="0 0 24 24"><path d="M9 2h6l1 2h3a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3l1-2z M9 12l2 2 4-4"/></svg>
+        <span>Test Cases</span>
+      </button>
+      <button class="nav-item" data-view="execution">
+        <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <span>Test Execution</span>
+      </button>
+      <button class="nav-item" data-view="bugs">
+        <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v1h2v2h-2.1a5.9 5.9 0 0 1-.4 1.6l2 2-1.4 1.4-1.9-1.9A6 6 0 0 1 12 14a6 6 0 0 1-2.2-1.9l-1.9 1.9L6.5 12.6l2-2A5.9 5.9 0 0 1 8.1 9H6V7h2V6a4 4 0 0 1 4-4z M8 12a4 4 0 0 0 8 0"/></svg>
+        <span>Bugs</span>
+      </button>
+      <button class="nav-item" data-view="reports">
+        <svg viewBox="0 0 24 24"><path d="M5 3v18h16 M9 17V10 M14 17V6 M19 17v-4"/></svg>
+        <span>Reports</span>
+      </button>
+      <button class="nav-item" data-view="users">
+        <svg viewBox="0 0 24 24"><path d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0z M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <span>Users</span>
+      </button>
+      <button class="nav-item" data-view="settings">
+        <svg viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 13a7.9 7.9 0 0 0 .1-2l2.1-1.6-2-3.4-2.5 1a7.8 7.8 0 0 0-1.7-1L15 3h-4l-.4 2.6a7.8 7.8 0 0 0-1.7 1l-2.5-1-2 3.4L6.5 11a7.9 7.9 0 0 0 0 2l-2.1 1.6 2 3.4 2.5-1c.5.4 1.1.8 1.7 1L11 21h4l.4-2.6c.6-.2 1.2-.6 1.7-1l2.5 1 2-3.4-2.2-1.6z"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-user">
+      <div class="avatar">AG</div>
+      <div>
+        <div class="user-name">Aarthvi Gupta</div>
+        <div class="user-role">QA Engineer</div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn only-mobile" id="menuToggle" aria-label="Menu">
+          <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <h1 id="pageTitle">Dashboard</h1>
+      </div>
+      <div class="topbar-right">
+        <div class="notification-menu">
+          <button class="icon-btn bell" id="notificationButton" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="notificationDropdown">
+            <svg viewBox="0 0 24 24"><path d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22zM18 16v-5a6 6 0 1 0-12 0v5l-2 2v1h16v-1l-2-2z"/></svg>
+            <span class="badge" id="notificationBadge" aria-hidden="true">3</span>
+          </button>
+          <section class="notification-dropdown" id="notificationDropdown" aria-label="Notifications" hidden>
+            <div class="notification-header">
+              <div><h2>Notifications</h2><span id="notificationUnreadCount">3 unread</span></div>
+              <button class="notification-mark-read" id="markAllNotificationsRead" type="button">Mark all as read</button>
+            </div>
+            <div class="notification-list" id="notificationList"></div>
+            <button class="notification-settings-link" id="notificationSettingsLink" type="button">Notification settings</button>
+          </section>
+        </div>
+        <div class="account-menu">
+          <button class="user-pill" id="accountMenuButton" type="button" aria-expanded="false" aria-controls="accountDropdown">
+            <div class="avatar small">AG</div>
+            <span>Aarthvi Gupta</span>
+            <svg class="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="account-dropdown" id="accountDropdown" hidden>
+            <button class="account-dropdown-action" id="topLogoutBtn" type="button">
+              <svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3M12 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6"/></svg>
+              <span>Log out</span>
+            </button>
+          </div>
+        </div>
+        <span class="logout-feedback" id="logoutFeedback" role="status" aria-live="polite"></span>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+      <!-- Views injected by JS -->
+    </main>
+  </div>
+</div>
+
+<div class="toast-stack" id="toastStack" aria-live="polite" aria-label="Notifications"></div>
+
+<!-- MODAL: Create Test Case -->
+<div class="modal-overlay" id="createTestCaseModal">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <div>
+        <div class="crumbs">Home / Test Cases / <span>Create</span></div>
+        <h2>Create Test Case</h2>
+      </div>
+      <button class="icon-btn" data-close-modal><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <div class="field">
+          <label>Project *</label>
+          <select><option>E-Commerce Web App</option><option>Student Portal</option><option>Banking System</option></select>
+        </div>
+        <div class="field">
+          <label>Module *</label>
+          <select><option>Login Module</option><option>Checkout</option><option>Search</option></select>
+        </div>
+        <div class="field">
+          <label>Priority *</label>
+          <select><option>High</option><option>Medium</option><option>Low</option></select>
+        </div>
+      </div>
+      <div class="field full">
+        <label>Title *</label>
+        <input type="text" placeholder="e.g. Verify user login with valid credentials" value="Verify user login with valid credentials">
+      </div>
+      <div class="field full">
+        <label>Preconditions</label>
+        <textarea rows="2">User should be on the login page.</textarea>
+      </div>
+      <div class="field full">
+        <label>Test Steps</label>
+        <table class="steps-table">
+          <thead><tr><th>Step No.</th><th>Step Description</th><th>Expected Result</th><th></th></tr></thead>
+          <tbody id="stepsBody">
+            <tr><td>1</td><td><input value="Enter valid email address"></td><td><input value="Email should be accepted"></td><td><button class="icon-btn tiny" data-del-step>✕</button></td></tr>
+            <tr><td>2</td><td><input value="Enter valid password"></td><td><input value="Password should be accepted"></td><td><button class="icon-btn tiny" data-del-step>✕</button></td></tr>
+            <tr><td>3</td><td><input value="Click on Login button"></td><td><input value="User should be logged in successfully"></td><td><button class="icon-btn tiny" data-del-step>✕</button></td></tr>
+          </tbody>
+        </table>
+        <button class="btn-ghost small" id="addStepBtn">+ Add Step</button>
+      </div>
+      <div class="field full">
+        <label>Attachments</label>
+        <input type="file">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" data-close-modal>Cancel</button>
+      <button class="btn-primary" id="saveTestCaseBtn" type="button">Save Test Case</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL: Report Bug -->
+<div class="modal-overlay" id="createBugModal" aria-hidden="true">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <div><div class="crumbs">Bugs / <span>New defect</span></div><h2>Report a bug</h2></div>
+      <button class="icon-btn" type="button" data-close-modal aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <form id="createBugForm">
+      <div class="modal-body">
+        <div class="field full"><label>Title *</label><input name="title" required maxlength="160" placeholder="Short, actionable defect title"></div>
+        <div class="form-grid">
+          <div class="field"><label>Project *</label><select name="project"><option>E-Commerce Web App</option><option>Student Portal</option><option>Banking System</option></select></div>
+          <div class="field"><label>Priority *</label><select name="priority"><option>High</option><option selected>Medium</option><option>Low</option></select></div>
+          <div class="field"><label>Severity *</label><select name="severity"><option>Critical</option><option selected>Major</option><option>Minor</option><option>Trivial</option></select></div>
+        </div>
+        <div class="field full"><label>Description *</label><textarea name="description" rows="3" required placeholder="Describe the defect and its impact"></textarea></div>
+        <div class="form-grid">
+          <div class="field"><label>Expected result</label><textarea name="expected_result" rows="3" placeholder="What should happen?"></textarea></div>
+          <div class="field" style="grid-column:span 2"><label>Actual result</label><textarea name="actual_result" rows="3" placeholder="What happened instead?"></textarea></div>
+        </div>
+        <p class="project-form-feedback" id="createBugFeedback" aria-live="polite"></p>
+      </div>
+      <div class="modal-footer"><button class="btn-outline" type="button" data-close-modal>Cancel</button><button class="btn-primary" type="submit">Create bug</button></div>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: Bug Details -->
+<div class="modal-overlay" id="bugDetailsModal">
+  <div class="modal modal-xl">
+    <div class="modal-header">
+      <div>
+        <div class="crumbs">Home / Bugs / <span id="bugDetailId">BUG-001</span></div>
+        <h2 id="bugDetailTitle">Login page shows error on valid login</h2>
+      </div>
+      <button class="icon-btn" data-close-modal><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="modal-body bug-detail-grid">
+      <div class="bug-detail-main">
+        <div class="meta-row">
+          <div><span class="meta-label">Project</span><div id="bugMetaProject">E-Commerce Web App</div></div>
+          <div><span class="meta-label">Reported By</span><div id="bugMetaReporter">Aarthvi Gupta</div></div>
+          <div><span class="meta-label">Assigned To</span><div id="bugMetaAssignee">Rahul Verma</div></div>
+          <div><span class="meta-label">Priority</span><div><span class="chip priority-high" id="bugMetaPriority">High</span></div></div>
+          <div><span class="meta-label">Severity</span><div><span class="chip severity-critical" id="bugMetaSeverity">Critical</span></div></div>
+          <div><span class="meta-label">Created On</span><div id="bugMetaDate">20 May 2024</div></div>
+        </div>
+        <div class="tabs">
+          <button class="tab-btn active">Description</button>
+          <button class="tab-btn">Steps to Reproduce</button>
+          <button class="tab-btn">Actual Result</button>
+          <button class="tab-btn">Expected Result</button>
+          <button class="tab-btn">Attachments</button>
+          <button class="tab-btn">Comments</button>
+          <button class="tab-btn">History</button>
+        </div>
+        <div class="tab-panel">
+          <h4>Description</h4>
+          <p id="bugMetaDesc">When user enters valid credentials and clicks on login, an error message is displayed.</p>
+          <h4>Steps to Reproduce</h4>
+          <ol>
+            <li>Go to login page</li><li>Enter valid email</li><li>Enter valid password</li><li>Click on Login button</li>
+          </ol>
+          <h4>Actual Result</h4>
+          <p>Error message is displayed: "Invalid credentials"</p>
+          <h4>Expected Result</h4>
+          <p>User should be logged in successfully</p>
+          <h4>Attachments</h4>
+          <div class="attachment-chip">📎 screenshot1.png (45 KB)</div>
+        </div>
+      </div>
+      <div class="bug-detail-side">
+        <h3>Update Bug</h3>
+        <div class="field"><label>Status *</label>
+          <select><option>Open</option><option>In Progress</option><option>Fixed</option><option>Closed</option></select>
+        </div>
+        <div class="field"><label>Priority *</label>
+          <select><option>High</option><option>Medium</option><option>Low</option></select>
+        </div>
+        <div class="field"><label>Severity *</label>
+          <select><option>Critical</option><option>Major</option><option>Minor</option><option>Trivial</option></select>
+        </div>
+        <div class="field"><label>Assigned To *</label>
+          <select><option>Rahul Verma</option><option>Priya Patel</option><option>Neha Singh</option></select>
+        </div>
+        <div class="field"><label>Add Comment</label>
+          <textarea rows="3" placeholder="Write a comment..."></textarea>
+        </div>
+        <button class="btn-primary full-width" id="updateBugBtn" type="button">Update Bug</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js" onerror="this.onerror=null;this.src='https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js';"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
